@@ -7,7 +7,7 @@ let package = Package(
     name: "recursive",
     platforms: [.macOS(.v27), .iOS(.v27), .tvOS(.v27), .watchOS(.v27), .visionOS(.v27)],
     products: [
-        .library(name: "Recursive Macro", targets: ["Recursive Macro"])
+        .library(name: "Recursive", targets: ["Recursive"])
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/algebra", branch: "main"),
@@ -15,31 +15,24 @@ let package = Package(
         .package(url: "https://github.com/swiftlang/swift-syntax.git", "604.0.0"..<"605.0.0"),
     ],
     targets: [
-        .target(
-            name: "Recursive Macro Core",
+        .macro(
+            name: "Recursive Macro",
             dependencies: [
                 .product(name: "Type Algebra Syntax", package: "algebra"),
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
-            ]
-        ),
-        .macro(
-            name: "Recursive Macro Plugin",
-            dependencies: [
-                .target(name: "Recursive Macro Core"),
                 .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
             ]
         ),
         .target(
-            name: "Recursive Macro",
-            dependencies: [.target(name: "Recursive Macro Plugin")]
+            name: "Recursive",
+            dependencies: [.target(name: "Recursive Macro")]
         ),
         .testTarget(
-            name: "Recursive Macro Tests",
+            name: "Recursive Tests",
             dependencies: [
-                .product(name: "Functor Base Macro", package: "functor"), .target(name: "Recursive Macro"),
+                .product(name: "Functor Base Macro", package: "functor"), .target(name: "Recursive"),
             ]
         ),
     ],
