@@ -1,21 +1,21 @@
 public import SwiftSyntax
 import SwiftSyntaxBuilder
-import Type_Algebra_Syntax
+import Algebra_Shape_Macro_Support
 
 public enum Derivation {}
 
 extension Derivation {
     public static func expansion(of declaration: EnumDeclSyntax) -> [DeclSyntax] {
-        do { try Type.Syntax.Recursion.validate(declaration) } catch {
+        do { try Algebra.Shape.Syntax.Recursion.validate(declaration) } catch {
             return [DeclSyntax(stringLiteral: "#error(\(String(reflecting: String(describing: error))))")]
         }
-        let access = Type.Syntax.Recursion.access(of: declaration)
-        let branches = Type.Syntax.Recursion.elements(of: declaration).map { element in
-            let parameters = Type.Syntax.Recursion.parameters(of: element)
+        let access = Algebra.Shape.Syntax.Recursion.access(of: declaration)
+        let branches = Algebra.Shape.Syntax.Recursion.elements(of: declaration).map { element in
+            let parameters = Algebra.Shape.Syntax.Recursion.parameters(of: element)
             guard !parameters.isEmpty else {
                 return "case .\(element.name.text): return .\(element.name.text)"
             }
-            return "case let .\(element.name.text)(\(Type.Syntax.Recursion.pattern(of: parameters))): return .\(element.name.text)(\(Type.Syntax.Recursion.arguments(of: parameters)))"
+            return "case let .\(element.name.text)(\(Algebra.Shape.Syntax.Recursion.pattern(of: parameters))): return .\(element.name.text)(\(Algebra.Shape.Syntax.Recursion.arguments(of: parameters)))"
         }.joined(separator: "\n")
 
         return [
