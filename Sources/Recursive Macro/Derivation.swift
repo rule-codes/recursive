@@ -6,7 +6,7 @@ public enum Derivation {}
 
 extension Derivation {
     public static func expansion(of declaration: EnumDeclSyntax) -> [DeclSyntax] {
-        do { try Algebra.Shape.Syntax.Recursion.validate(declaration) } catch {
+        do throws(Algebra.Shape.Failure) { try validated(declaration) } catch {
             return [DeclSyntax(stringLiteral: "#error(\(String(reflecting: String(describing: error))))")]
         }
         let access = Algebra.Shape.Syntax.Recursion.access(of: declaration)
@@ -27,5 +27,12 @@ extension Derivation {
             }
             """
         ]
+    }
+
+    /// Every failure of the validation is an `Algebra.Shape.Failure` with the same description.
+    private static func validated(_ declaration: EnumDeclSyntax) throws(Algebra.Shape.Failure) {
+        do { try Algebra.Shape.Syntax.Recursion.validate(declaration) } catch {
+            throw Algebra.Shape.Failure(String(describing: error))
+        }
     }
 }
