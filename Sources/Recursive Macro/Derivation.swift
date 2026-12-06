@@ -1,6 +1,6 @@
+import Algebra_Shape_Macro_Support
 public import SwiftSyntax
 import SwiftSyntaxBuilder
-import Algebra_Shape_Macro_Support
 
 public enum Derivation {}
 
@@ -15,7 +15,8 @@ extension Derivation {
             guard !parameters.isEmpty else {
                 return "case .\(element.name.text): return .\(element.name.text)"
             }
-            return "case let .\(element.name.text)(\(Algebra.Shape.Syntax.Recursion.pattern(of: parameters))): return .\(element.name.text)(\(Algebra.Shape.Syntax.Recursion.arguments(of: parameters)))"
+            return
+                "case let .\(element.name.text)(\(Algebra.Shape.Syntax.Recursion.pattern(of: parameters))): return .\(element.name.text)(\(Algebra.Shape.Syntax.Recursion.arguments(of: parameters)))"
         }.joined(separator: "\n")
 
         return [
