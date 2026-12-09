@@ -1,6 +1,6 @@
 # recursive
 
-Use this package when you need to take a value of a recursive enum apart one layer at a time through its base functor, so that folds such as catamorphisms can consume it. Start from the `@Recursive` macro: put it on the recursive enum next to `@FunctorBase`, and it adds a `project()` that turns `Self` into one `Base<Self>` layer. To build values from layers instead, use swift-corecursive; when an enum needs both directions, use swift-birecursive on its enclosing namespace; when several recursion schemes are wanted at once, use swift-recursion.
+Use this package when you need to take a value of a recursive enum apart one layer at a time through its base functor, so that folds such as catamorphisms can consume it. Start from the `@Recursive` macro: put it on the recursive enum next to `@FunctorBase`, and it adds a `project()` that turns `Self` into one `Base<Self>` layer. To build values from layers instead, use corecursive; when an enum needs both directions, use birecursive on its enclosing namespace; when several recursion schemes are wanted at once, use recursion.
 
 ## Laws
 
