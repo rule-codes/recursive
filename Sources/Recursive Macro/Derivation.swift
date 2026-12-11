@@ -2,7 +2,7 @@ import Algebra_Shape_Macro_Support
 public import SwiftSyntax
 import SwiftSyntaxBuilder
 
-public enum Derivation {}
+@frozen public enum Derivation {}
 
 extension Derivation {
     public static func expansion(of declaration: EnumDeclSyntax) -> [DeclSyntax] {
@@ -30,7 +30,6 @@ extension Derivation {
         ]
     }
 
-    /// Every failure of the validation is an `Algebra.Shape.Failure` with the same description.
     private static func validated(_ declaration: EnumDeclSyntax) throws(Algebra.Shape.Failure) {
         do { try Algebra.Shape.Syntax.Recursion.validate(declaration) } catch {
             throw Algebra.Shape.Failure(String(describing: error))
