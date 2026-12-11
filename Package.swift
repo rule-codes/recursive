@@ -35,6 +35,15 @@ let package = Package(
                 .product(name: "Functor Base Macro", package: "functor"), .target(name: "Recursive"),
             ]
         ),
+        .testTarget(
+            name: "Recursive Macro Tests",
+            dependencies: [
+                .target(name: "Recursive Macro"),
+                .product(name: "SwiftParser", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxMacroExpansion", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxMacrosGenericTestSupport", package: "swift-syntax"),
+            ]
+        ),
     ],
     swiftLanguageModes: [.v6]
 )
