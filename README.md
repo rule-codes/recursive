@@ -4,6 +4,13 @@ Use this package when you need to take a value of a recursive enum apart one lay
 
 Class: atom.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/recursive", branch: "main")`
+- `.product(name: "Recursive", package: "recursive")`
+
 ## Products
 
 - `Recursive` (library)
