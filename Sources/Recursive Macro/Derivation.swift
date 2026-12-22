@@ -16,7 +16,7 @@ extension Derivation {
                 return "case .\(element.name.text): return .\(element.name.text)"
             }
             return
-                "case let .\(element.name.text)(\(Algebra.Shape.Syntax.Recursion.pattern(of: parameters))): return .\(element.name.text)(\(Algebra.Shape.Syntax.Recursion.arguments(of: parameters)))"
+                "case let .\(element.name.text)(\(Algebra.Shape.Syntax.Recursion.arguments(of: parameters))): return .\(element.name.text)(\(Algebra.Shape.Syntax.Recursion.arguments(of: parameters)))"
         }.joined(separator: "\n")
 
         return [
