@@ -5,11 +5,11 @@ import SwiftSyntaxBuilder
 @frozen public enum Derivation {}
 
 extension Derivation {
-    public static func expansion(of declaration: EnumDeclSyntax) -> [DeclSyntax] {
-        do throws(Algebra.Shape.Failure) { try validated(declaration) } catch {
+    public static func expansion(of declaration: EnumDeclSyntax, in lexicalContext: [Syntax] = []) -> [DeclSyntax] {
+        do throws(Algebra.Shape.Failure) { try Algebra.Shape.Syntax.Recursion.validate(declaration, in: lexicalContext) } catch {
             return [DeclSyntax(stringLiteral: "#error(\(String(reflecting: String(describing: error))))")]
         }
-        let access = Algebra.Shape.Syntax.Recursion.access(of: declaration)
+        let access = Algebra.Shape.Syntax.Recursion.access(of: declaration, in: lexicalContext)
         let branches = Algebra.Shape.Syntax.Recursion.elements(of: declaration).map { element in
             let parameters = Algebra.Shape.Syntax.Recursion.parameters(of: element)
             guard !parameters.isEmpty else {
@@ -28,11 +28,5 @@ extension Derivation {
             }
             """
         ]
-    }
-
-    private static func validated(_ declaration: EnumDeclSyntax) throws(Algebra.Shape.Failure) {
-        do { try Algebra.Shape.Syntax.Recursion.validate(declaration) } catch {
-            throw Algebra.Shape.Failure(String(describing: error))
-        }
     }
 }

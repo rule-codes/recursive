@@ -8,13 +8,13 @@ extension Macro {
         of _: AttributeSyntax,
         providingMembersOf declaration: some DeclGroupSyntax,
         conformingTo _: [TypeSyntax],
-        in _: some MacroExpansionContext
+        in context: some MacroExpansionContext
     ) throws(MacroExpansionErrorMessage) -> [DeclSyntax] {
         guard let declaration = declaration.as(EnumDeclSyntax.self) else {
             throw MacroExpansionErrorMessage(
                 "@Recursive applies to an enum declaration only."
             )
         }
-        return Derivation.expansion(of: declaration)
+        return Derivation.expansion(of: declaration, in: context.lexicalContext)
     }
 }

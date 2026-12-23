@@ -192,3 +192,54 @@ extension `Expansion Tests` {
         }
     }
 }
+
+extension `Expansion Tests` {
+    @Suite
+    struct `The enclosing scope` {
+        @Test(arguments: [("public", "public "), ("package", "package ")])
+        func `project takes the access of the extension that holds the enum`(extensionAccess: String, projectAccess: String) {
+            `Expansion Tests`.expand(
+                """
+                \(extensionAccess) extension Holder {
+                    @Recursive
+                    enum Natural {
+                        case zero
+                    }
+                }
+                """,
+                into: """
+                    \(extensionAccess) extension Holder {
+                        enum Natural {
+                            case zero
+
+                            \(projectAccess)func project() -> Base<Self> {
+                                switch self {
+                                case .zero:
+                                    return .zero
+                                }
+                            }
+                        }
+                    }
+                    """
+            )
+        }
+
+        @Test(arguments: [
+            "indirect enum Node { case leaf(XML.Node), pair(Node, Node) }",
+            "indirect enum Tree { enum Kind { case k }; case leaf(Tree.Kind), node(Tree, Tree) }",
+            "indirect enum Tree { case node((Tree), ((Self))) }",
+        ])
+        func `a payload that is not inside the enum is projected`(_ source: String) {
+            let expansion = `Expansion Tests`.members(of: "@Recursive \(source)")
+            #expect(expansion.count == 1)
+            #expect(expansion.allSatisfy { $0.hasPrefix("func project() -> Base<Self>") })
+        }
+
+        @Test(arguments: ["~Copyable", "~Escapable"])
+        func `an enum that suppresses a capability is an error`(_ suppressed: String) {
+            let expansion = `Expansion Tests`.members(of: "@Recursive indirect enum T: \(suppressed) { case leaf, node(T) }")
+            #expect(expansion.count == 1)
+            #expect(expansion.allSatisfy { $0.hasPrefix("#error(") && $0.contains("suppresses `Copyable` or `Escapable`") })
+        }
+    }
+}

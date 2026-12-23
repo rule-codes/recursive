@@ -34,3 +34,17 @@ extension `Boundary Tests` {
         }
     }
 }
+
+public enum Holder {}
+
+extension Holder {
+    @FunctorBase
+    @Recursive
+    public indirect enum Chain {
+        case end
+        case link(Chain)
+    }
+}
+
+@inlinable
+public func layer(of chain: Holder.Chain) -> Holder.Chain.Base<Holder.Chain> { chain.project() }
