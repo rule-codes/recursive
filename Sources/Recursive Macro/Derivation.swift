@@ -15,7 +15,7 @@ extension Derivation {
         let branches = elements.map { element in
             let parameters = Algebra.Shape.Syntax.Recursion.parameters(of: element)
             guard !parameters.isEmpty else {
-                return "case .\(element.name.text): return .\(element.name.text)"
+                return "case .\(element.name.text): \(Algebra.Shape.Syntax.Recursion.guarded("return .\(element.name.text)", by: element))"
             }
             return
                 "case let .\(element.name.text)(\(Algebra.Shape.Syntax.Recursion.arguments(of: parameters))): return .\(element.name.text)(\(Algebra.Shape.Syntax.Recursion.arguments(of: parameters)))"

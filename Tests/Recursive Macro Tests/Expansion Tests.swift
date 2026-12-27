@@ -68,6 +68,40 @@ extension `Expansion Tests` {
         }
 
         @Test
+        func `a case introduced later is projected behind its availability`() {
+            `Expansion Tests`.expand(
+                """
+                @Recursive
+                enum Upcoming {
+                    case current
+                    @available(macOS 99, *)
+                    case future
+                }
+                """,
+                into: """
+                    enum Upcoming {
+                        case current
+                        @available(macOS 99, *)
+                        case future
+
+                        func project() -> Base<Self> {
+                            switch self {
+                            case .current:
+                                return .current
+                            case .future:
+                                if #available(macOS 99, *) {
+                                    return .future
+                                } else {
+                                    fatalError("the case future is not available on this system")
+                                }
+                            }
+                        }
+                    }
+                    """
+            )
+        }
+
+        @Test
         func `Recursive creates no Base of its own`() {
             `Expansion Tests`.expand(
                 """

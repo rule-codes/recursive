@@ -21,6 +21,15 @@ private indirect enum Versioned {
 @Recursive
 private enum Impossible {}
 
+@FunctorBase
+@Recursive
+private indirect enum Upcoming {
+    case current
+    case next(Upcoming)
+    @available(macOS 99, iOS 99, tvOS 99, watchOS 99, visionOS 99, *)
+    case future
+}
+
 enum `Boundary Tests` {}
 
 extension `Boundary Tests` {
@@ -37,6 +46,14 @@ extension `Boundary Tests` {
         @Test
         func `an unavailable case has no layer and leaves the others projected`() {
             guard case .next(.current) = Versioned.next(.current).project() else {
+                Issue.record("Expected the available layer")
+                return
+            }
+        }
+
+        @Test
+        func `an enum with a case introduced later projects its other cases`() {
+            guard case .next(.current) = Upcoming.next(.current).project() else {
                 Issue.record("Expected the available layer")
                 return
             }
