@@ -9,6 +9,18 @@ private indirect enum Tree {
     case node(Tree, Tree)
 }
 
+@FunctorBase
+@Recursive
+private indirect enum Versioned {
+    case current
+    case next(Versioned)
+    @available(*, unavailable) case removed
+}
+
+@FunctorBase
+@Recursive
+private enum Impossible {}
+
 enum `Boundary Tests` {}
 
 extension `Boundary Tests` {
@@ -18,6 +30,14 @@ extension `Boundary Tests` {
         func `a leaf projects to its payload without recursion`() {
             guard case .leaf(7) = Tree.leaf(7).project() else {
                 Issue.record("Expected the leaf payload")
+                return
+            }
+        }
+
+        @Test
+        func `an unavailable case has no layer and leaves the others projected`() {
+            guard case .next(.current) = Versioned.next(.current).project() else {
+                Issue.record("Expected the available layer")
                 return
             }
         }
